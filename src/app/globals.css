@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens — 이 파일이 프로덕트 전체 룩앤필의 단일 소스입니다.
+   화면을 새로 만들 때 색상/간격/폰트 값을 직접 쓰지 말고 반드시 토큰을 쓰세요.
+   규칙 전문은 레포 루트 CLAUDE.md 참고.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* 모서리 반경 — 이 4단계 외에는 쓰지 않습니다. */
+  --radius: 0.625rem;
+
+  /* 중립(Neutral): 배경·텍스트·보더 전부 여기서 나옵니다. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.205 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.205 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+
+  /* Accent — 프로덕트 전체에서 강조색은 이 하나뿐입니다. */
+  --primary: oklch(0.52 0.18 259);
+  --primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.97 0.01 259);
+  --accent-foreground: oklch(0.42 0.16 259);
+  --ring: oklch(0.52 0.18 259);
+
+  /* 시맨틱 상태색 — 장식이 아니라 "상태"를 뜻할 때만 씁니다. */
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.6 0.13 155);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.75 0.15 75);
+  --warning-foreground: oklch(0.205 0 0);
+
+  /* 차트 — 카테고리 구분용. 반드시 1→5 순서대로 쓰고 순환시키지 않습니다.
+     이 5색은 색각이상(protan/deutan/tritan) 분리도 검증을 통과한 조합입니다.
+     값을 바꾸면 scripts/validate-palette 기준을 다시 확인하세요. */
+  --chart-1: oklch(0.52 0.18 259);
+  --chart-2: oklch(0.7 0.15 62);
+  --chart-3: oklch(0.56 0.13 165);
+  --chart-4: oklch(0.58 0.19 318);
+  --chart-5: oklch(0.72 0.1 220);
+
+  /* 사이드바 */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.205 0 0);
+  --sidebar-primary: oklch(0.52 0.18 259);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.955 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.52 0.18 259);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.185 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.245 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+
+  --primary: oklch(0.62 0.17 259);
+  --primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.27 0.04 259);
+  --accent-foreground: oklch(0.85 0.08 259);
+  --ring: oklch(0.62 0.17 259);
+
+  --secondary: oklch(0.245 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.68 0.14 155);
+  --success-foreground: oklch(0.145 0 0);
+  --warning: oklch(0.79 0.15 75);
+  --warning-foreground: oklch(0.145 0 0);
+
+  --chart-1: oklch(0.6 0.17 259);
+  --chart-2: oklch(0.67 0.15 62);
+  --chart-3: oklch(0.56 0.13 165);
+  --chart-4: oklch(0.52 0.2 318);
+  --chart-5: oklch(0.655 0.12 210);
+
+  --sidebar: oklch(0.185 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.62 0.17 259);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.245 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.62 0.17 259);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* 한글은 Pretendard, 라틴/숫자는 Geist가 잡습니다. */
+  --font-sans: var(--font-geist-sans), "Pretendard Variable", Pretendard,
+    -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* 본문 15px — 타입 스케일은 CLAUDE.md의 5단계만 사용합니다. */
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* 숫자는 표/지표에서 자리수가 흔들리지 않도록 항상 tabular. */
+  .tabular,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 한글 본문 줄바꿈 품질 */
+  p,
+  li {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
