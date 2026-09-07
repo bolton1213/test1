@@ -131,3 +131,27 @@ npx shadcn@latest add <name>   # 예: sheet, popover, command
 > 참고: 이 저장소를 만든 환경에서는 `ui.shadcn.com` 접근이 차단돼 있어
 > 초기 컴포넌트를 CLI 대신 직접 작성했습니다. 네트워크가 열린 환경에서는
 > 위 명령이 정상 동작합니다.
+
+---
+
+# Claude Code 플러그인
+
+이 저장소는 [superpowers](https://github.com/obra/superpowers) 플러그인(v6.3.0)을 사용합니다.
+`.claude/settings.json`에 마켓플레이스와 플러그인이 선언돼 있어, 이 저장소를 Claude Code로
+열면 자동으로 설치·활성화됩니다(수동 설치 불필요).
+
+포함 스킬: brainstorming, writing-plans, executing-plans, test-driven-development,
+systematic-debugging, verification-before-completion, requesting/receiving-code-review,
+subagent-driven-development, dispatching-parallel-agents, using-git-worktrees,
+finishing-a-development-branch, writing-skills.
+
+- 새 기능 작업 전에는 `brainstorming` → `writing-plans` 순서로 설계를 먼저 정리합니다.
+- 구현은 `test-driven-development`, 버그는 `systematic-debugging`을 따릅니다.
+- 완료 선언 전 `verification-before-completion`으로 빌드·린트를 실제 실행해 확인합니다.
+
+수동 설치가 필요하면:
+
+```bash
+claude plugin marketplace add obra/superpowers-marketplace
+claude plugin install superpowers@superpowers-marketplace
+```
